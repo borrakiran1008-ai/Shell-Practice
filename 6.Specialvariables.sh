@@ -17,3 +17,7 @@ echo "Script executed in $SECONDS seconds"
 echo "Random nummer: $RANDOM"
 #Learn about exit codes $? (0 - Successs, 1-127 failure)
 
+echo "exit code of previous command: $?"
+
+
+
