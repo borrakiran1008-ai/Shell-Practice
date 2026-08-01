@@ -1,0 +1,18 @@
+#!/bin/bash
+
+#How can you execute a command in shell script and take the value.
+
+
+
+#TIMESTAMP=$(date)
+#echo "Time is : $TIMESTAMP"
+
+START_TIME=$(date +%s)
+
+sleep 10
+
+END_TIME=$(date +%s)
+
+Total_Time=$(($END_TIME-$START_TIME))
+
+echo "script executed in $Total_Time seconds"
