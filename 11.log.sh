@@ -16,10 +16,12 @@ fi
 VALIDATE(){
 
     if [$2 -ne 0]; then
-        echo "Installing MySQL is ...Failed"
+       #echo "Installing MySQL is ...Failed"
+        echo "Installing MySQL is ...Failed" | tee -a $LOGS_FILE
         exit 1
     else
-        echo "Installing MySql is .. SUCCESS"
+        #echo "Installing MySql is .. SUCCESS"
+        echo "Installing MySql is .. SUCCESS" |tee -a $LOGS_FILE
     fi
 
 }
@@ -30,7 +32,8 @@ VALIDATE(){
 dnf list installed mysql &>>LOGS_FILE
 
 if [$? -eq 0]; then
-    echo "MySql is already installed....SKIPPING"
+    #echo "MySql is already installed....SKIPPING"
+    echo "MySql is already installed....SKIPPING" |tee -a $LOGS_FILE
 else
     echo "Installing MySQL"
     #dnf install mysql -y
@@ -41,7 +44,8 @@ fi
 dnf list installed ngnix &>>LOGS_FILE
 
 if [$? -eq 0]; then
-    echo "ngnix is already installed....SKIPPING"
+    #echo "ngnix is already installed....SKIPPING"
+    echo "ngnix is already installed....SKIPPING" |tee -a $LOGS_FILE
 else
     echo "Installing ngnix"
     dnf install ngnix -y &>>LOGS_FILE
