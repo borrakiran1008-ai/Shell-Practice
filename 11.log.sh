@@ -48,7 +48,7 @@ if [$? -eq 0]; then
     echo "ngnix is already installed....SKIPPING" |tee -a $LOGS_FILE
 else
     echo "Installing ngnix"
-    dnf install ngnix -y &>>LOGS_FILE
+    dnf install ngnix -y &>>$LOGS_FILE
     VALIDATE ngnix $?
 fi 
    
