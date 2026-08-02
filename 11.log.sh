@@ -45,6 +45,6 @@ if [$? -eq 0]; then
 else
     echo "Installing ngnix"
     dnf install ngnix -y &>>LOGS_FILE
-    VALIDATE MySQL $?
+    VALIDATE ngnix $?
 fi 
    
