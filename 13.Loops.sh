@@ -28,12 +28,12 @@ VALIDATE(){
 
 for package in $@
 do
-    echo "Installing $package"
-    dnf list installed $package &>>LOGS_FILE
+    echo "$TIMESTAMP [INFO] Installing $package"
+    dnf list installed $package &>> $LOGS_FILE
     if [$? -ne 0]; then
-    dnf install $package -y &>>LOGS_FILE
+    dnf install $package -y &>> $LOGS_FILE
     VALIDATE "Installing $package" $?
-else
-    echo "$package is already installed....SKIPPING" 
-fi 
-   
+    else
+    echo " $TIMESTAMP [INFO] $package is already installed....SKIPPING" 
+    fi 
+done   
